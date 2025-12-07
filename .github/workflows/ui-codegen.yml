@@ -1,0 +1,33 @@
+name: UI Codegen
+
+on:
+  push:
+    paths:
+      - "ui-compiler/schemas/**"
+
+jobs:
+  build-ui:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build UI Compiler
+        run: npx ui-compiler build
+
+      - name: Commit Generated UI
+        run: |
+          git config --global user.email "codegen-bot@github.com"
+          git config --global user.name "UI Codegen Bot"
+          git add app/(generated) app/navigation/routes.ts
+          git diff --cached --quiet || git commit -m "Auto-generated UI from schema update"
+          git push

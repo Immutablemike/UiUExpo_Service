@@ -1,0 +1,25 @@
+screen: Dashboard
+routeName: Dashboard
+options:
+  useSafeArea: true
+  scroll: true
+  rootClassName: "flex-1 bg-background"
+layout:
+  type: ScrollView
+  children:
+    - type: Text
+      props:
+        text: "Dashboard"
+        className: "text-4xl font-bold mb-4 px-6"
+    - type: Card
+      props:
+        title: "Recent Activity"
+        className: "mx-6 mb-4"
+    - type: Card
+      props:
+        title: "Account Overview"
+        className: "mx-6 mb-4"
+    - type: Card
+      props:
+        title: "Recommended"
+        className: "mx-6 mb-4"

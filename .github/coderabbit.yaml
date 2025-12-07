@@ -1,0 +1,105 @@
+# CodeRabbit Configuration
+# https://docs.coderabbit.ai/configuration/
+
+reviews:
+  # Enable CodeRabbit reviews
+  enabled: true
+  
+  # Review scope
+  scope:
+    - "ui-compiler/src/**/*.ts"
+    - "ui-compiler/src/**/*.tsx"
+    - "*.md"
+    - "*.yaml"
+    - "*.yml"
+  
+  # Review settings
+  settings:
+    # Check for security issues
+    security: true
+    
+    # Check for performance issues
+    performance: true
+    
+    # Check for best practices
+    best_practices: true
+    
+    # Check documentation
+    documentation: true
+    
+    # Code style
+    style: true
+    
+    # Complexity analysis
+    complexity: true
+    
+    # Suggest improvements
+    suggestions: true
+
+  # Review rules
+  rules:
+    # DRY/KISS/YAGNI enforcement
+    - name: "No code duplication"
+      severity: high
+      pattern: "duplicate code blocks"
+    
+    - name: "Function complexity"
+      severity: medium
+      threshold: 15
+    
+    - name: "Function length"
+      severity: medium
+      threshold: 40
+    
+    - name: "No hardcoded secrets"
+      severity: critical
+      pattern: "API_KEY|SECRET|PASSWORD|TOKEN"
+    
+    - name: "No console.log in production"
+      severity: low
+      pattern: "console\\.log\\("
+      exclude: ["src/index.ts", "src/generator.ts"]
+    
+    - name: "Async/await best practices"
+      severity: medium
+      pattern: "missing await"
+    
+    - name: "Type safety"
+      severity: high
+      pattern: "any type usage"
+
+  # Auto-review triggers
+  triggers:
+    - pull_request
+    - commit
+
+  # Exclude patterns
+  exclude:
+    - "node_modules/**"
+    - "dist/**"
+    - "*.md"
+
+# Language-specific settings
+languages:
+  typescript:
+    enabled: true
+    rules:
+      - "strict-null-checks"
+      - "no-explicit-any"
+      - "explicit-function-return-type"
+  
+  markdown:
+    enabled: true
+    rules:
+      - "proper-headings"
+      - "code-block-language"
+
+# AI model configuration
+ai:
+  model: "gpt-4"
+  temperature: 0.2
+  focus_areas:
+    - security
+    - performance
+    - maintainability
+    - type_safety

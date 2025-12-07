@@ -1,0 +1,28 @@
+screen: Register
+routeName: Register
+options:
+  useSafeArea: true
+  rootClassName: "flex-1 bg-background px-6 justify-center"
+layout:
+  type: VStack
+  children:
+    - type: Text
+      props:
+        text: "Create Account"
+        className: "text-3xl font-bold mb-6"
+    - type: Input
+      props:
+        placeholder: "Name"
+        className: "w-full mb-4"
+    - type: Input
+      props:
+        placeholder: "Email"
+        className: "w-full mb-4"
+    - type: Input
+      props:
+        placeholder: "Password"
+        className: "w-full mb-6"
+    - type: Button
+      props:
+        label: "Continue"
+        className: "w-full bg-primary"

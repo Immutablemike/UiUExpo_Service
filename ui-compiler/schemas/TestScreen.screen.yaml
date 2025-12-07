@@ -1,0 +1,11 @@
+screen: TestScreen
+routeName: TestScreen
+options:
+  useSafeArea: true
+layout:
+  type: VStack
+  children:
+    - type: Text
+      props:
+        text: "TestScreen Screen"
+        className: "text-2xl font-bold"

@@ -1,0 +1,16 @@
+{
+  "files.watcherExclude": {
+    "**/node_modules": true
+  },
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "editor.formatOnSave": true,
+  "runOnSave.commands": [
+    {
+      "match": ".*\\.yaml$",
+      "cmd": "workbench.action.tasks.runTask",
+      "args": ["Build UI Compiler"]
+    }
+  ]
+}
